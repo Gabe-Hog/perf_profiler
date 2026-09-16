@@ -8,6 +8,8 @@ programs/*
 results/
 *.gz
 
+test_files*
+
 # Profiling output
 *.perf
 *.perf.txt

@@ -10,7 +10,7 @@ To change executable change path of EXECUTABLE to the correct program.
     EXECUTABLE="$PROJECT_ROOT/programs/pigz/pigz"
 ```
 
-If benchmarking pigz run the following to generate test files:
+If benchmarking pigz run the following inside test_files to generate test files:
 
 ```
 base64 /dev/urandom | head -c 10000000 > testfile_10MB
