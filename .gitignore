@@ -1,0 +1,36 @@
+# Generated programs/build artifacts
+programs/*
+*.o
+*.out
+*.exe
+
+# Benchmark results
+results/
+*.gz
+
+# Profiling output
+*.perf
+*.perf.txt
+*.callgrind
+callgrind.out.*
+gmon.out
+perf.data
+perf.data.old
+
+# Editor/IDE
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.swp
+*.swo
+*~
+
+# Python
+__pycache__/
+*.pyc
