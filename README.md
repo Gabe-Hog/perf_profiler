@@ -21,3 +21,29 @@ base64 /dev/urandom | head -c 1000000000 > testfile_1GB
 
 base64 /dev/urandom | head -c 5000000000 > testfile_5GB
 ```
+
+For some libraries e.g. libc-6 to get the function name instead of the compiled hexadecimal address (on Arch Linux) the following commands may need to be run:
+
+```
+sudo pacman -S debuginfod
+```
+
+confirm the existence with:
+
+```
+echo "$DEBUGINFOD_URLS"
+
+expected: https://debuginfod.archlinux.org
+```
+
+tell perf to use it with either:
+
+```
+perf config buildid-cache.debuginfod=https://debuginfod.archlinux.org
+
+or 
+
+perf config record.debuginfod=https://debuginfod.archlinux.org
+
+```
+
