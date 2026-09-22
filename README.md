@@ -61,6 +61,6 @@ To start the analysis run the following from the project root. It will run by de
 
 After completed analysis to generate graphs run the following:
 
-´´´
+```
     make plot
-´´´
+```
