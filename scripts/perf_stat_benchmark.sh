@@ -22,8 +22,11 @@ setup
 BASENAME="$(basename "$FILE")"
 INPUT_SIZE="$(stat -c%s "$FILE")"
 
-OUTPUT="$TEST_RESULTS/${BASENAME}.p${THREAD_COUNT}.gz"
-PERF_RESULT="$TEST_RESULTS/${BASENAME}.p${THREAD_COUNT}.perf.txt"
+TMP=$(mktemp -d)
+trap 'rm -rf "$TMP"' EXIT
+OUTPUT="$TMP/${BASENAME}.p${THREAD_COUNT}.gz"
+PERF_RESULT="$TMP/${BASENAME}.p${THREAD_COUNT}.perf.txt"
+
 CSV_FILE="$CSV_RESULTS/perf.csv"
 
 PERF_EVENTS=(
@@ -31,6 +34,10 @@ PERF_EVENTS=(
     context-switches
     cpu-migrations
     page-faults
+    cycles
+    instructions
+    branches
+    branch-misses
     cache-references
     cache-misses
 )
@@ -44,9 +51,7 @@ perf stat \
     "$EXECUTABLE" \
     -p "$THREAD_COUNT" \
     -c "$FILE" \
-    > "$OUTPUT"
-
-COMPRESSED_SIZE="$(stat -c%s "$OUTPUT")"
+    > /dev/null # "$OUTPUT"
 
 PERF_VALUES=$(awk -F',' '
     {
@@ -57,17 +62,20 @@ PERF_VALUES=$(awk -F',' '
               values["context-switches:u"] "," \
               values["cpu-migrations:u"] "," \
               values["page-faults:u"] "," \
+              values["cpu_core/cycles/u"] "," \
+              values["cpu_core/instructions/u"] "," \
+              values["cpu_core/branches/u"] "," \
+              values["cpu_core/branch-misses/u"] "," \
               values["cpu_core/cache-references/u"] "," \
               values["cpu_core/cache-misses/u"]
     }
 ' "$PERF_RESULT")
 
 csv_init "$CSV_FILE" \
-    "file,threads,input_bytes,compressed_bytes,task_clock_ms,context_switches,cpu_migrations,page_faults,cache_references,cache_misses"
+    "file,threads,input_bytes,task_clock_ms,context_switches,cpu_migrations,page_faults,cycles,instructions,branches,branch-misses,cache-references,cache-misses"
 
 csv_append "$CSV_FILE" \
     "$BASENAME" \
     "$THREAD_COUNT" \
     "$INPUT_SIZE" \
-    "$COMPRESSED_SIZE" \
     $PERF_VALUES

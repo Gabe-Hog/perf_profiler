@@ -20,10 +20,12 @@ setup
 
 BASENAME="$(basename "$FILE")"
 
-OUTPUT="$TEST_RESULTS/${BASENAME}.p${THREAD_COUNT}.gz"
+TMP=$(mktemp -d)
+trap 'rm -rf "$TMP"' EXIT
+PERF_DATA="$TMP/${BASENAME}.p${THREAD_COUNT}.perf.data"
 PERF_RECORD_DATA=$TEST_RESULTS/perf_record/
+
 mkdir -p $PERF_RECORD_DATA
-PERF_DATA="$PERF_RECORD_DATA/${BASENAME}.p${THREAD_COUNT}.perf.data"
 PERF_REPORT="$PERF_RECORD_DATA/${BASENAME}.p${THREAD_COUNT}.perf.txt"
 
 perf record \
@@ -33,8 +35,7 @@ perf record \
     "$EXECUTABLE" \
     -p "$THREAD_COUNT" \
     -c "$FILE" \
-    > "$OUTPUT"
-
+    2> /dev/null > /dev/null 
 perf report \
     --stdio \
     -i "$PERF_DATA" \
