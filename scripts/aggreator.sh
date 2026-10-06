@@ -1,11 +1,16 @@
 #!/bin/bash
 
+if [[ $# -ne 3 ]]; then
+    echo "required args: <input1> <input2> <output-dir>"
+    exit 1
+fi
+
 INPUT_METRICS="${1:-results.csv}"
 INPUT_SYS="${2:-sys_info.csv}"
-
+OUTPUT_DIR="$3"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BASE_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
-OUTPUT_DIR="$BASE_DIR/results/aggregated"
+OUTPUT_DIR="$OUTPUT_DIR/aggregated"
 
 mkdir -p "$OUTPUT_DIR"
 
@@ -132,11 +137,11 @@ END {
             avg_output_io_op[key]
     }
 }' "$INPUT_METRICS" "$INPUT_SYS" |
-{
-    read -r header
-    printf '%s\n' "$header"
+    {
+        read -r header
+        printf '%s\n' "$header"
 
-    awk '
+        awk '
         {
             if ($1 ~ /10MB$/)
                 key = 1
@@ -152,6 +157,6 @@ END {
             print key, $0
         }
     ' |
-    sort -k1,1n -k3,3n |
-    cut -d" " -f2-
-} > "$OUTPUT_DIR/aggregated.dat"
+            sort -k1,1n -k3,3n |
+            cut -d" " -f2-
+    } >"$OUTPUT_DIR/aggregated.dat"

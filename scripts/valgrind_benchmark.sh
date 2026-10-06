@@ -2,29 +2,40 @@
 
 set -euo pipefail
 
-if [ "$#" -ne 2 ]; then
-    echo "Usage: $0 <file> <threads>"
+if [[ "$#" -ne 4 ]]; then
+    echo "Usage: $0 <command-template> <file> <threads> <output-dir>" >&2
     exit 1
 fi
 
-FILE="$1"
-THREAD_COUNT="$2"
+COMMAND_TEMPLATE="$1"
+FILE="$2"
+THREAD_COUNT="$3"
+OUTPUT_DIR="$4"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-BASE_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
-UTIL_DIR="$BASE_DIR/util"
 
-source "$UTIL_DIR/common_setup.sh"
-
-setup
+source "$SCRIPT_DIR/util/common_setup.sh"
 
 BASENAME="$(basename "$FILE")"
 
-VALGRIND_DATA="$TEST_RESULTS/valgrid_record/"
-mkdir -p $VALGRIND_DATA
-valgrind_out="$VALGRIND_DATA/${BASENAME}.p${THREAD_COUNT}.out"
+expand_command \
+    "$COMMAND_TEMPLATE" \
+    "$FILE" \
+    "$THREAD_COUNT"
 
-valgrind --tool=callgrind --callgrind-out-file="$valgrind_out" "$EXECUTABLE" -p "$THREAD_COUNT" -c "$FILE" 2> /dev/null > /dev/null
-annotation_report="$VALGRIND_DATA/${BASENAME}.p${THREAD_COUNT}.txt"
+VALGRIND_OUT="$OUTPUT_DIR/${BASENAME}.threads-${THREAD_COUNT}.callgrind"
+ANNOTATION_REPORT="$OUTPUT_DIR/${BASENAME}.threads-${THREAD_COUNT}.txt"
 
-callgrind_annotate --auto=yes "$valgrind_out" > "$annotation_report"
+valgrind \
+    --tool=callgrind \
+    --callgrind-out-file="$VALGRIND_OUT" \
+    --collect-atstart=yes \
+    --dump-instr=yes \
+    --collect-jumps=yes \
+    "${CMD[@]}" \
+    >/dev/null
+
+callgrind_annotate \
+    --tree=both \
+    "$VALGRIND_OUT" \
+    >"$ANNOTATION_REPORT"
