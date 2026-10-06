@@ -1,8 +1,8 @@
 .PHONY: init 
 run: 
-	./scripts/run_benchmark.sh
+	./scripts/run_metric_benchmark.sh
 cg: 
-	./scripts/run_cg_benchmark.sh
+	./scripts/run_profile_benchmark.sh
 plot: 
 	./scripts/plot.sh
 init:

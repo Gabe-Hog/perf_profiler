@@ -11,11 +11,11 @@ if [[ -z "$TOOL" ]]; then
 fi
 case "$TOOL" in
 metric)
-    exec bash "$SCRIPT_DIR/run_benchmark.sh" "$@"
+    exec bash "$SCRIPT_DIR/run_metric_benchmark.sh" "$@"
     ;;
 
 record)
-    exec bash "$SCRIPT_DIR/run_cg_benchmark.sh" "$@"
+    exec bash "$SCRIPT_DIR/run_profile_benchmark.sh" "$@"
     ;;
 --help | -h)
     print_usage
