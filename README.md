@@ -188,7 +188,7 @@ By default, plots are generated from the most recent benchbmark results.
 To generate plots from a specific result directory.
 
 ```
-perf-profile plot <location>
+perf-profile plot <path>
 ```
 
 For example:
