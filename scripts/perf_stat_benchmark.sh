@@ -25,7 +25,7 @@ source "$UTIL_DIR/csv.sh"
 setup "$RESULTS_DIR"
 
 BASENAME="$(basename "$FILE")"
-INPUT_SIZE="$(stat -c% s "$FILE")"
+INPUT_SIZE="$(stat -c%s "$FILE")"
 
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
