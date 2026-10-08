@@ -118,7 +118,7 @@ unset output
 # Overall Performance Summary
 
 set output OUT . "/performance_summary.png"
-set multiplot layout 2,2 title "Compression Performance Summary"
+set multiplot layout 2,2 title "Performance Summary"
 
 set xlabel "Threads"
 set ylabel "Throughput (MB/s)"
@@ -156,6 +156,35 @@ set yrange [0:*]
 
 plot for [i=1:NFILES] DATA using \
     (strcol(1) eq word(FILES,i) ? $2 : NaN):9 \
+    with linespoints pt 7 lw 2 lc i \
+    title word(FILES,i)
+
+unset multiplot
+unset yrange
+unset output
+
+# Resource Usage 
+
+set output OUT . "/resource_summary.png"
+set multiplot layout 1,2 title "Resource Usage Summary"
+
+
+set xlabel "Threads"
+set ylabel "CPU Utilization (%)"
+set yrange [0:*]
+
+plot for [i=1:NFILES] DATA using \
+    (strcol(1) eq word(FILES,i) ? $2 : NaN):16 \
+    with linespoints pt 7 lw 2 lc i \
+    title word(FILES,i)
+
+
+set xlabel "Threads"
+set ylabel "Average RSS (MB)"
+set yrange [0:*]
+
+plot for [i=1:NFILES] DATA using \
+    (strcol(1) eq word(FILES,i) ? $2 : NaN):($17 / 1024) \
     with linespoints pt 7 lw 2 lc i \
     title word(FILES,i)
 

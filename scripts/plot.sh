@@ -62,7 +62,7 @@ for aggregated in "${AGGREGATED_FILES[@]}"; do
 
     echo "Generating plots for $aggregated"
 
-    RUN_DIR="$(dirname "$aggregated")"
+    RUN_DIR="$(cd "$(dirname "$aggregated")/.." && pwd)"
     PLOT_DIR="$RUN_DIR/plots"
     
     mkdir -p "$PLOT_DIR"

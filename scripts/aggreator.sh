@@ -63,8 +63,11 @@ END {
 
     for (key in count) {
         n = count[key]
-
-        avg_time[key] = elapsed[key] / count2[key] * 1000
+        
+        if (count2[key] > 0)
+            avg_time[key] = elapsed[key] / count2[key] * 1000
+        else
+            avg_time[key] = 0
 
         avg_input_bytes[key] = input_bytes[key] / n
 
