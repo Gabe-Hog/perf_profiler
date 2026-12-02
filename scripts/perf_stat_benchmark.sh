@@ -51,21 +51,13 @@ PERF_EVENT_LIST="$(
     echo "${PERF_EVENTS[*]}"
 )"
 
-FILE_ESCAPED="$(printf '%q' "$FILE")"
-THREADS_ESCAPED="$(printf '%q' "$THREAD_COUNT")"
-
 csv_init "$CSV_FILE" \
     "file,threads,input_bytes,task_clock_ms,context_switches,cpu_migrations,page_faults,cycles,instructions,branches,branch-misses,cache-references,cache-misses"
-
-CMD="$COMMAND_TEMPLATE"
-CMD="${CMD//\{file\}/$FILE_ESCAPED}"
-CMD="${CMD//\{threads\}/$THREADS_ESCAPED}"
-
 perf stat \
     -x ',' \
     -o "$PERF_RESULT" \
     -e "$PERF_EVENT_LIST" \
-    bash -c "$CMD" \
+    "${CMD[@]}" \
     >/dev/null
 
 PERF_VALUES=$(awk -F',' '
