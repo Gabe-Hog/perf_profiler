@@ -143,23 +143,5 @@ END {
     {
         read -r header
         printf '%s\n' "$header"
-
-        awk '
-        {
-            if ($1 ~ /10MB$/)
-                key = 1
-            else if ($1 ~ /100MB$/)
-                key = 2
-            else if ($1 ~ /1GB$/)
-                key = 3
-            else if ($1 ~ /5GB$/)
-                key = 4
-            else
-                key = 99
-
-            print key, $0
-        }
-    ' |
-            sort -k1,1n -k3,3n |
-            cut -d" " -f2-
+        sort -k1,1 -k2,2n 
     } >"$OUTPUT_DIR/aggregated.dat"
