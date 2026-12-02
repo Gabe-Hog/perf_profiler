@@ -26,7 +26,7 @@ expand_command \
 VALGRIND_OUT="$OUTPUT_DIR/${BASENAME}.threads-${THREAD_COUNT}.callgrind"
 ANNOTATION_REPORT="$OUTPUT_DIR/${BASENAME}.threads-${THREAD_COUNT}.txt"
 
-valgrind \
+/usr/bin/valgrind \
     --tool=callgrind \
     --callgrind-out-file="$VALGRIND_OUT" \
     --collect-atstart=yes \
@@ -35,7 +35,7 @@ valgrind \
     "${CMD[@]}" \
     >/dev/null
 
-callgrind_annotate \
+/usr/bin/callgrind_annotate \
     --tree=both \
     "$VALGRIND_OUT" \
     >"$ANNOTATION_REPORT"

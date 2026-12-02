@@ -53,7 +53,8 @@ PERF_EVENT_LIST="$(
 
 csv_init "$CSV_FILE" \
     "file,threads,input_bytes,task_clock_ms,context_switches,cpu_migrations,page_faults,cycles,instructions,branches,branch-misses,cache-references,cache-misses"
-perf stat \
+
+/usr/bin/perf stat \
     -x ',' \
     -o "$PERF_RESULT" \
     -e "$PERF_EVENT_LIST" \

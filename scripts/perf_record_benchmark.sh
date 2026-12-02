@@ -28,7 +28,7 @@ PERF_DATA="$OUTPUT_DIR/${BASENAME}.threads-${THREAD_COUNT}.perf.data"
 PERF_REPORT_CG="$OUTPUT_DIR/${BASENAME}.threads-${THREAD_COUNT}.perf_cg.txt"
 PERF_REPORT_FLAT="$OUTPUT_DIR/${BASENAME}.threads-${THREAD_COUNT}.perf_flat.txt"
 
-perf record \
+/usr/bin/perf record \
     -F 999 \
     -o "$PERF_DATA" \
     -g \
@@ -36,13 +36,13 @@ perf record \
     "${CMD[@]}" \
     >/dev/null
 
-perf report \
+/usr/bin/perf report \
     --stdio \
     -g \
     -i "$PERF_DATA" \
     >"$PERF_REPORT_CG"
 
-perf report \
+/usr/bin/perf report \
     --stdio \
     -q \
     --no-children \
